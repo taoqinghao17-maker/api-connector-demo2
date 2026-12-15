@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {"id": "p1", "name": "Customer portal", "updated_at": "2026-01-02T09:00:00Z"},
+    {"id": "p2", "name": "Data platform", "updated_at": "2026-01-03T09:00:00Z"},
+    {"id": "p3", "name": "Operations dashboard", "updated_at": "2026-01-04T09:00:00Z"}
+  ],
+  "tasks": [
+    {"id": "t1", "project_id": "p1", "title": "Build sign-in page", "status": "done", "updated_at": "2026-01-05T09:00:00Z"},
+    {"id": "t2", "project_id": "p1", "title": "Add profile API", "status": "open", "updated_at": "2026-01-06T09:00:00Z"},
+    {"id": "t3", "project_id": "p1", "title": "Test browser compatibility", "status": "open", "updated_at": "2026-01-07T09:00:00Z"},
+    {"id": "t4", "project_id": "p2", "title": "Define source tables", "status": "done", "updated_at": "2026-01-05T10:00:00Z"},
+    {"id": "t5", "project_id": "p2", "title": "Implement incremental reads", "status": "open", "updated_at": "2026-01-06T10:00:00Z"},
+    {"id": "t6", "project_id": "p2", "title": "Validate recovery", "status": "open", "updated_at": "2026-01-07T10:00:00Z"},
+    {"id": "t7", "project_id": "p3", "title": "Sketch overview", "status": "open", "updated_at": "2026-01-05T11:00:00Z"},
+    {"id": "t8", "project_id": "p3", "title": "Connect metrics", "status": "open", "updated_at": "2026-01-06T11:00:00Z"},
+    {"id": "t9", "project_id": "p3", "title": "Review alerts", "status": "open", "updated_at": "2026-01-07T11:00:00Z"}
+  ]
+}

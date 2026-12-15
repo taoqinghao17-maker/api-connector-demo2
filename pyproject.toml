@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-api-connector-demo2"
+version = "0.2.0"
+description = "A local HttpReader-based API connector SDK and transactional SQLite runtime"
+requires-python = ">=3.10"
+dependencies = ["certifi>=2024.2.2"]
+
+[project.optional-dependencies]
+encrypted-api = ["cryptography>=44.0.0"]
+
+[project.scripts]
+connector-demo2 = "connector_demo.runtime.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"connector_demo.web" = ["static/*.html", "static/*.css", "static/*.js", "static/assets/*.svg"]

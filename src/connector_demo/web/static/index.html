@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f3f6" />
+    <title>自定义连接器 Demo2 · HttpReader</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/product-ui.css" />
+    <link rel="stylesheet" href="/sources-ui.css" />
+    <link rel="stylesheet" href="/dependency-ui.css" />
+    <link rel="stylesheet" href="/dropdowns.css" />
+    <link rel="stylesheet" href="/ai-ui.css" />
+    <script src="/app.js" defer></script>
+    <script src="/sources-ui.js" defer></script>
+    <script src="/dependency-ui.js" defer></script>
+    <script src="/sync-ui.js" defer></script>
+    <script src="/dropdowns.js" defer></script>
+    <script src="/ai-ui.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-preparation" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11-2l3 7M4 12l3 7a7 7 0 0 0 11-2"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z"/></symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+      <symbol id="icon-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10M15 10v10"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M3 12h18"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10l-7-7Z"/><path d="M13 3v7h7M8 15h8M8 18h5"/></symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 3-3 3a4 4 0 0 0 6 6l4-4m1-5 3-3a4 4 0 0 0-6-6L9 7"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-2v-4l2-2-2-4-3-1-1-3H9Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 17v.1"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+      <symbol id="icon-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+      <symbol id="icon-agent" viewBox="0 0 256 256"><circle cx="128" cy="128" r="94" fill="currentColor"/><path d="M88 103.5c5.5 0 10 4.4 10 9.8v39.2H88c-5.5 0-10-4.4-10-9.8v-39.2h10Zm88.1 1.3c2.5 2.3 2.5 6.1 0 8.4L160.4 128l15.7 14.8c2.5 2.3 2.5 6.1 0 8.4s-6.5 2.3-9 0l-20.2-19c-2.5-2.3-2.5-6.1 0-8.4l20.2-19c2.5-2.4 6.6-2.4 9 0Z" fill="white"/><path d="M69.7 36.6c.2-2.4 3.2-3.2 4.6-1.3l6.2 8.8c.4.6 1.1 1 1.8 1.1l10.7 1c2.4.2 3.2 3.2 1.3 4.6L85.5 57c-.6.4-1 1.1-1.1 1.8l-1 10.7c-.2 2.4-3.2 3.2-4.6 1.3L72.6 62c-.4-.6-1.1-1-1.8-1.1l-10.7-1c-2.4-.2-3.2-3.2-1.3-4.6l8.8-6.2c.6-.4 1-1.1 1.1-1.8l1-10.7Z" fill="#FAC532"/></symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+      <symbol id="icon-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m5-10 3 2-3 2"/></symbol>
+    </svg>
+
+    <div id="app">
+      <header class="app-header">
+        <div class="header-left">
+          <span class="suite-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <a class="brand" href="#preparation" aria-label="FineData Cloud 数据准备">
+            <img class="product-brand" src="/assets/fdc-banner.svg" alt="FineData Cloud">
+          </a>
+          <span class="demo-label">自定义连接器 Demo2 · HttpReader</span>
+        </div>
+        <div class="header-right">
+          <span class="environment"><span class="environment-dot"></span>本地环境</span>
+          <button type="button" class="btn ghost icon-only connection-entry" data-route="sources" aria-label="数据源管理" title="连接和存储配置"><svg class="icon" aria-hidden="true"><use href="#icon-database"></use></svg></button>
+          <span class="header-divider"></span>
+          <span class="avatar" title="本地用户" aria-label="本地用户">本</span>
+        </div>
+      </header>
+
+      <div class="app-layout">
+        <nav class="side-nav" aria-label="模块导航">
+          <button class="nav-item active" type="button" data-route="preparation" aria-current="page">
+            <span class="nav-icon"><img src="/assets/nav-preparation-active.svg" alt=""></span>
+            <span>数据准备</span>
+          </button>
+          <button class="nav-item agent-nav" type="button" data-route="agent">
+            <span class="nav-icon"><svg class="agent-mark" aria-hidden="true"><use href="#icon-agent"></use></svg></span>
+            <span>数灵 <sup>Beta</sup></span>
+          </button>
+          <div class="nav-bottom" title="本地 API 集成工作台"><span class="local-mark">L</span><span>Local</span></div>
+        </nav>
+        <main id="main" class="page" aria-label="工作区">
+          <div class="panel loading-panel" role="status"><span class="spinner"></span><span>正在加载工作区…</span></div>
+        </main>
+      </div>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+    <noscript><div class="noscript-notice">此工作台需要启用 JavaScript 才能运行。</div></noscript>
+  </body>
+</html>

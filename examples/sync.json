@@ -1,0 +1,16 @@
+{
+  "project_root": "..",
+  "sync_id": "project_api_source_demo",
+  "connector": "connectors/project_api/connector.py",
+  "configuration": "connectors/project_api/configuration.example.json",
+  "selected_tables": ["projects", "tasks"],
+  "destination": {
+    "type": "sqlite",
+    "path": ".local/source-target.db",
+    "batch_size": 2
+  },
+  "runtime": {
+    "state_path": ".local/source-runtime.db",
+    "timeout_seconds": 60
+  }
+}

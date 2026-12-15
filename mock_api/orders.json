@@ -1,0 +1,32 @@
+[
+  {
+    "id": "O1001",
+    "updated_at": "2026-01-02T10:00:00Z",
+    "amount": 200.0,
+    "items": [
+      {"line_id": "L1", "product_name": "鼠标", "quantity": 2},
+      {"line_id": "L2", "product_name": "键盘", "quantity": 1}
+    ],
+    "payments": [
+      {"payment_id": "P1", "method": "银行卡", "amount": 200.0}
+    ]
+  },
+  {
+    "id": "O1002",
+    "updated_at": "2026-01-03T11:00:00Z",
+    "amount": 120.0,
+    "items": [
+      {"line_id": "L1", "product_name": "显示器支架", "quantity": 1}
+    ],
+    "payments": [
+      {"payment_id": "P1", "method": "余额", "amount": 120.0}
+    ]
+  },
+  {
+    "id": "O1003",
+    "updated_at": "2026-01-04T12:00:00Z",
+    "amount": 0.0,
+    "items": [],
+    "payments": []
+  }
+]
